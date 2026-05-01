@@ -1,71 +1,59 @@
 package datamoduleTest.module;
 
-import datamoduleTest.test.RenderMapTest;
-
 import java.awt.*;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 
-
 /**
- * @author whale-fall
- * @create 2023 - 02 - 08 10:09
  * 游戏中的每一张牌
  */
-public class Brand extends Component{
+public class Brand extends Component {
     private Cell cell;
-
     private String name;
-
-    private Boolean isGrey;//是否灰色
-
-    private java.awt.Image image;
-
-    private java.awt.Image greyimage;
-
-    private Integer image_x;//左上角坐标
-
+    private Boolean isGrey;
+    private Image image;
+    private Image greyimage;
+    private Integer image_x;
     private Integer image_y;
-
     private Integer image_w;
-
     private Integer image_h;
 
-    NameSame nameSame = new NameSame();
-
-    //输入图片名称
     public Brand(String name) {
         this.name = name;
 
-        this.image = Toolkit.getDefaultToolkit().getImage("imges\\"+ name +".png");
-        this.greyimage = Toolkit.getDefaultToolkit().getImage("imges\\"+ name +"_grey.png");
+        String basePath = "e:\\Astudysystem\\SH1T\\sheepgame\\Sheepgame1\\imges\\";
+        this.image = Toolkit.getDefaultToolkit().getImage(basePath + name + ".png");
+        this.greyimage = Toolkit.getDefaultToolkit().getImage(basePath + name + "_grey.png");
 
         this.isGrey = false;
-
         this.image_w = 50;
         this.image_h = 50;
-
         this.image_x = 0;
         this.image_y = 0;
 
         this.addMouseListener(new MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent e) {
-                Brand brand = (Brand) e.getSource();//获取当前组件
-                if (brand.getGrey()){
+                Brand brand = (Brand) e.getSource();
+                if (brand.getGrey()) {
                     return;
                 }
-                else {
-//                    brand.getParent().remove(brand);//通过父类容器删自己
-                    nameSame.addSlot(brand);
-                    cell.setState(0);
-                    cell.setBrand(null);
-                    RenderMapTest.map.compareAll();
+                
+                GameManager manager = GameManager.getInstance();
+                manager.getNameSame().addSlot(brand);
+                
+                if (brand.getCell() != null) {
+                    brand.getCell().setState(0);
+                    brand.getCell().setBrand(null);
                 }
-
+                
+                manager.compareAll();
+                
+                if (manager.getCurrentWindow() != null) {
+                    manager.getCurrentWindow().repaint();
+                }
             }
         });
-
     }
 
     @Override
