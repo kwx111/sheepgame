@@ -21,8 +21,9 @@ public class Brand extends Component {
     public Brand(String name) {
         this.name = name;
 
-        this.image = Toolkit.getDefaultToolkit().getImage("imges\\" + name + ".png");
-        this.greyimage = Toolkit.getDefaultToolkit().getImage("imges\\" + name + "_grey.png");
+        String basePath = "e:\\Astudysystem\\SH1T\\sheepgame\\Sheepgame1\\imges\\";
+        this.image = Toolkit.getDefaultToolkit().getImage(basePath + name + ".png");
+        this.greyimage = Toolkit.getDefaultToolkit().getImage(basePath + name + "_grey.png");
 
         this.isGrey = false;
         this.image_w = 50;
