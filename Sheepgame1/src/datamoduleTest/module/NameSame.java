@@ -11,17 +11,30 @@ import java.util.stream.Collectors;
 public class NameSame {
     private static int count = 0;
     private static List<Brand> slot = new ArrayList<>();
+    private int slotYPosition = 758;
 
     public int getCount() {
         return count;
     }
 
     public void setCount(int count) {
-        NameSame.count = count;
+        this.count = count;
     }
 
     public List<Brand> getSlot() {
         return slot;
+    }
+
+    public int getSlotSize() {
+        return slot.size();
+    }
+
+    public int getSlotYPosition() {
+        return slotYPosition;
+    }
+
+    public void setSlotYPosition(int slotYPosition) {
+        this.slotYPosition = slotYPosition;
     }
 
     public void reset() {
@@ -56,8 +69,8 @@ public class NameSame {
     void Brandpaint(){
         for (int i = 0; i < slot.size(); i++) {
             Brand brand = slot.get(i);
-            int x = i * brand.getImage_w() + 25;
-            brand.setBounds(x,758,50,50);
+            int x = i * brand.getImage_w() + 45;
+            brand.setBounds(x, slotYPosition, 50, 50);
         }
     }
 
@@ -70,6 +83,7 @@ public class NameSame {
                 iterator.remove();
             }
         }
+
     }
 
     public void victory(Brand brand){
@@ -87,4 +101,5 @@ public class NameSame {
             System.exit(0);
         }
     }
+
 }

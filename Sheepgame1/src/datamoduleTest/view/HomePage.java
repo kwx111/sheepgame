@@ -31,6 +31,8 @@ public class HomePage extends JFrame {
         initUI();
         initMusic();
         initComponents();
+        this.setVisible(true);
+        this.requestFocusInWindow();
     }
 
     private void initUI() {
@@ -54,8 +56,8 @@ public class HomePage extends JFrame {
 
     private void initComponents() {
         initMusicButton();
-        initDifficultyButtons();
         initRowColSelectors();
+        initDifficultyButtons();
         initStartButton();
     }
 

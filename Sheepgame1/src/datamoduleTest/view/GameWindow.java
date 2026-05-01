@@ -42,6 +42,8 @@ public class GameWindow extends JFrame {
         initMusic();
         initGame();
         initComponents();
+        this.setVisible(true);
+        this.requestFocusInWindow();
     }
 
     private void initUI() {
@@ -334,6 +336,10 @@ public class GameWindow extends JFrame {
         eliminateBox.add(titleLabel);
         
         this.getContentPane().add(eliminateBox);
+        
+        if (nameSame != null) {
+            nameSame.setSlotYPosition(760);
+        }
     }
 
     private void initDifficultyInfo() {
