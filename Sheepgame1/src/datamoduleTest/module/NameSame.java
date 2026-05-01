@@ -6,12 +6,12 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 /**
- * @author whale-fall
- * @create 2023 - 02 - 08 20:21
  * 消除3张相同牌
  */
 public class NameSame {
-    static int count = 0;
+    private static int count = 0;
+    private static List<Brand> slot = new ArrayList<>();
+    private int slotYPosition = 758;
 
     public int getCount() {
         return count;
@@ -21,13 +21,36 @@ public class NameSame {
         this.count = count;
     }
 
-    private static List<Brand> slot = new ArrayList<>();
+    public List<Brand> getSlot() {
+        return slot;
+    }
+
+    public int getSlotSize() {
+        return slot.size();
+    }
+
+    public int getSlotYPosition() {
+        return slotYPosition;
+    }
+
+    public void setSlotYPosition(int slotYPosition) {
+        this.slotYPosition = slotYPosition;
+    }
+
+    public void reset() {
+        for (Brand brand : slot) {
+            if (brand.getParent() != null) {
+                brand.getParent().remove(brand);
+            }
+        }
+        slot.clear();
+        count = 0;
+    }
 
     public void addSlot(Brand brand){
         slot.add(brand);
-        //牌的排序
         slot.sort(Comparator.comparing(Brand::getName));
-        //牌的消除
+        
         Map<String, List<Brand>> collect = slot.stream().collect(Collectors.groupingBy(Brand::getName));
         Set<String> key = collect.keySet();
         for (String s : key){
@@ -35,7 +58,6 @@ public class NameSame {
             if (brands.size() == 3){
                 deleteBrand(s);
                 count += 3;
-
                 break;
             }
         }
@@ -47,10 +69,8 @@ public class NameSame {
     void Brandpaint(){
         for (int i = 0; i < slot.size(); i++) {
             Brand brand = slot.get(i);
-            int x = i * brand.getImage_w() + 25;
-            brand.setBounds(x,758,50,50);
-
-
+            int x = i * brand.getImage_w() + 45;
+            brand.setBounds(x, slotYPosition, 50, 50);
         }
     }
 
@@ -68,19 +88,18 @@ public class NameSame {
 
     public void victory(Brand brand){
         if(count == 27){
-            new Music().music("D:\\Sheepgame\\music\\v.mp3");
+            new Music().music("e:\\Astudysystem\\SH1T\\sheepgame\\Sheepgame1\\music\\v.mp3");
+            JOptionPane.showMessageDialog(brand,"恭喜你，胜利了！");
             System.out.println("胜利!");
-
         }
-
     }
+    
     void gameover(Brand brand){
         if (slot.size() >= 7){
-            new Music().music("D:\\Sheepgame\\music\\d.mp3");
-            JOptionPane.showMessageDialog(brand,"游戏结束!");
+            new Music().music("e:\\Astudysystem\\SH1T\\sheepgame\\Sheepgame1\\music\\d.mp3");
+            JOptionPane.showMessageDialog(brand,"游戏结束! 槽位已满。");
             System.exit(0);
         }
-
     }
 
 }
