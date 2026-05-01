@@ -348,13 +348,19 @@ public class HomePage extends JFrame {
     }
 
     private void startGame() {
-        bgMusic.stop();
-        this.dispose();
-        
-        if (settings.isClassicMode()) {
-            new GameWindow().setVisible(true);
-        } else {
-            new EntertainmentGameWindow().setVisible(true);
+        try {
+            bgMusic.stop();
+            this.dispose();
+            
+            if (settings.isClassicMode()) {
+                new GameWindow().setVisible(true);
+            } else {
+                new EntertainmentGameWindow().setVisible(true);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            JOptionPane.showMessageDialog(this, "启动游戏失败: " + e.getMessage(), "错误", JOptionPane.ERROR_MESSAGE);
+            new HomePage().setVisible(true);
         }
     }
 

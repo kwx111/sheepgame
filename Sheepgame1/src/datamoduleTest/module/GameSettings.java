@@ -82,8 +82,8 @@ public class GameSettings {
                 cols = 6;
                 timeLimit = 90;
             } else {
-                rows = 9;
-                cols = 9;
+                rows = 8;
+                cols = 8;
                 timeLimit = 60;
             }
         } else {
@@ -133,7 +133,7 @@ public class GameSettings {
             if (difficulty == Difficulty.EASY) {
                 return new int[]{6};
             } else {
-                return new int[]{9};
+                return new int[]{8};
             }
         }
         if (difficulty == Difficulty.EASY) {
@@ -148,7 +148,7 @@ public class GameSettings {
             if (difficulty == Difficulty.EASY) {
                 return new int[]{6};
             } else {
-                return new int[]{9};
+                return new int[]{8};
             }
         }
         if (difficulty == Difficulty.EASY) {
