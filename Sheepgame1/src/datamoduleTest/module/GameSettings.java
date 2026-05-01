@@ -1,22 +1,30 @@
 package datamoduleTest.module;
 
 /**
- * 游戏设置类 - 管理行列数、难度等配置
+ * 游戏设置类 - 管理行列数、难度、模式等配置
  */
 public class GameSettings {
     public enum Difficulty {
         EASY, HARD
     }
 
+    public enum Mode {
+        CLASSIC, ENTERTAINMENT
+    }
+
     private int rows;
     private int cols;
     private Difficulty difficulty;
+    private Mode mode;
+    private int timeLimit;
     private static GameSettings instance;
 
     private GameSettings() {
         this.rows = 3;
         this.cols = 3;
         this.difficulty = Difficulty.EASY;
+        this.mode = Mode.CLASSIC;
+        this.timeLimit = 0;
     }
 
     public static GameSettings getInstance() {
@@ -68,16 +76,32 @@ public class GameSettings {
     }
 
     private void adjustSettingsForDifficulty() {
-        if (difficulty == Difficulty.EASY) {
-            if (rows > 6) rows = 6;
-            if (cols > 6) cols = 6;
+        if (mode == Mode.ENTERTAINMENT) {
+            if (difficulty == Difficulty.EASY) {
+                rows = 6;
+                cols = 6;
+                timeLimit = 90;
+            } else {
+                rows = 9;
+                cols = 9;
+                timeLimit = 60;
+            }
         } else {
-            if (rows < 6) rows = 6;
-            if (cols < 6) cols = 6;
+            if (difficulty == Difficulty.EASY) {
+                if (rows > 6) rows = 6;
+                if (cols > 6) cols = 6;
+            } else {
+                if (rows < 6) rows = 6;
+                if (cols < 6) cols = 6;
+            }
+            timeLimit = 0;
         }
     }
 
     public boolean canSetRows(int rows) {
+        if (mode == Mode.ENTERTAINMENT) {
+            return false;
+        }
         if (difficulty == Difficulty.EASY) {
             return rows <= 6;
         } else {
@@ -86,6 +110,9 @@ public class GameSettings {
     }
 
     public boolean canSetCols(int cols) {
+        if (mode == Mode.ENTERTAINMENT) {
+            return false;
+        }
         if (difficulty == Difficulty.EASY) {
             return cols <= 6;
         } else {
@@ -102,6 +129,13 @@ public class GameSettings {
     }
 
     public int[] getAvailableRows() {
+        if (mode == Mode.ENTERTAINMENT) {
+            if (difficulty == Difficulty.EASY) {
+                return new int[]{6};
+            } else {
+                return new int[]{9};
+            }
+        }
         if (difficulty == Difficulty.EASY) {
             return new int[]{3, 6};
         } else {
@@ -110,6 +144,13 @@ public class GameSettings {
     }
 
     public int[] getAvailableCols() {
+        if (mode == Mode.ENTERTAINMENT) {
+            if (difficulty == Difficulty.EASY) {
+                return new int[]{6};
+            } else {
+                return new int[]{9};
+            }
+        }
         if (difficulty == Difficulty.EASY) {
             return new int[]{3, 6};
         } else {
@@ -119,5 +160,30 @@ public class GameSettings {
 
     public String getDifficultyName() {
         return difficulty == Difficulty.EASY ? "简单" : "困难";
+    }
+
+    public Mode getMode() {
+        return mode;
+    }
+
+    public void setMode(Mode mode) {
+        this.mode = mode;
+        adjustSettingsForDifficulty();
+    }
+
+    public boolean isClassicMode() {
+        return mode == Mode.CLASSIC;
+    }
+
+    public boolean isEntertainmentMode() {
+        return mode == Mode.ENTERTAINMENT;
+    }
+
+    public int getTimeLimit() {
+        return timeLimit;
+    }
+
+    public String getModeName() {
+        return mode == Mode.CLASSIC ? "经典模式" : "娱乐模式";
     }
 }

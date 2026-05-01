@@ -10,7 +10,7 @@ import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 
 /**
- * 主页 - 包含音乐控制、开始游戏、行列数选择、难度选择
+ * 主页 - 包含音乐控制、模式选择、难度选择、开始游戏
  */
 public class HomePage extends JFrame {
     private Integer width = 500;
@@ -24,6 +24,10 @@ public class HomePage extends JFrame {
     private JComboBox<Integer> colComboBox;
     private JButton easyButton;
     private JButton hardButton;
+    private JButton classicButton;
+    private JButton entertainmentButton;
+    private JPanel rowColPanel;
+    private JLabel rowColLabel;
 
     public HomePage() {
         settings = GameSettings.getInstance();
@@ -57,6 +61,7 @@ public class HomePage extends JFrame {
     private void initComponents() {
         initMusicButton();
         initRowColSelectors();
+        initModeButtons();
         initDifficultyButtons();
         initStartButton();
     }
@@ -69,14 +74,37 @@ public class HomePage extends JFrame {
         this.getContentPane().add(musicButton);
     }
 
+    private void initModeButtons() {
+        JLabel modeLabel = new JLabel("选择模式", JLabel.CENTER);
+        modeLabel.setFont(new Font("微软雅黑", Font.BOLD, 18));
+        modeLabel.setForeground(new Color(34, 85, 51));
+        modeLabel.setBounds(50, 200, 400, 30);
+        this.getContentPane().add(modeLabel);
+
+        JPanel modePanel = createGlassPanel(50, 240, 400, 60);
+        modePanel.setLayout(new FlowLayout(FlowLayout.CENTER, 40, 10));
+
+        classicButton = createStyleButton("经典模式", new Color(33, 150, 243), new Color(25, 118, 210));
+        entertainmentButton = createStyleButton("娱乐模式", new Color(156, 39, 176), new Color(123, 31, 162));
+
+        classicButton.addActionListener(e -> selectMode(GameSettings.Mode.CLASSIC));
+        entertainmentButton.addActionListener(e -> selectMode(GameSettings.Mode.ENTERTAINMENT));
+
+        modePanel.add(classicButton);
+        modePanel.add(entertainmentButton);
+        this.getContentPane().add(modePanel);
+
+        selectMode(GameSettings.Mode.CLASSIC);
+    }
+
     private void initDifficultyButtons() {
         JLabel difficultyLabel = new JLabel("难度选择", JLabel.CENTER);
         difficultyLabel.setFont(new Font("微软雅黑", Font.BOLD, 18));
         difficultyLabel.setForeground(new Color(34, 85, 51));
-        difficultyLabel.setBounds(50, 300, 400, 30);
+        difficultyLabel.setBounds(50, 330, 400, 30);
         this.getContentPane().add(difficultyLabel);
 
-        JPanel difficultyPanel = createGlassPanel(50, 340, 400, 60);
+        JPanel difficultyPanel = createGlassPanel(50, 370, 400, 60);
         difficultyPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 40, 10));
 
         easyButton = createStyleButton("简单模式", new Color(76, 175, 80), new Color(56, 142, 60));
@@ -93,20 +121,20 @@ public class HomePage extends JFrame {
     }
 
     private void initRowColSelectors() {
-        JLabel sizeLabel = new JLabel("行列选择", JLabel.CENTER);
-        sizeLabel.setFont(new Font("微软雅黑", Font.BOLD, 18));
-        sizeLabel.setForeground(new Color(34, 85, 51));
-        sizeLabel.setBounds(50, 430, 400, 30);
-        this.getContentPane().add(sizeLabel);
+        rowColLabel = new JLabel("行列选择", JLabel.CENTER);
+        rowColLabel.setFont(new Font("微软雅黑", Font.BOLD, 18));
+        rowColLabel.setForeground(new Color(34, 85, 51));
+        rowColLabel.setBounds(50, 460, 400, 30);
+        this.getContentPane().add(rowColLabel);
 
-        JPanel sizePanel = createGlassPanel(50, 470, 400, 100);
-        sizePanel.setLayout(null);
+        rowColPanel = createGlassPanel(50, 500, 400, 100);
+        rowColPanel.setLayout(null);
 
         JLabel rowLabel = new JLabel("行数:");
         rowLabel.setFont(new Font("微软雅黑", Font.PLAIN, 16));
         rowLabel.setForeground(new Color(34, 85, 51));
         rowLabel.setBounds(30, 20, 50, 25);
-        sizePanel.add(rowLabel);
+        rowColPanel.add(rowLabel);
 
         rowComboBox = createStyledComboBox();
         rowComboBox.setBounds(90, 20, 80, 25);
@@ -115,13 +143,13 @@ public class HomePage extends JFrame {
                 settings.setRows((Integer) rowComboBox.getSelectedItem());
             }
         });
-        sizePanel.add(rowComboBox);
+        rowColPanel.add(rowComboBox);
 
         JLabel colLabel = new JLabel("列数:");
         colLabel.setFont(new Font("微软雅黑", Font.PLAIN, 16));
         colLabel.setForeground(new Color(34, 85, 51));
         colLabel.setBounds(220, 20, 50, 25);
-        sizePanel.add(colLabel);
+        rowColPanel.add(colLabel);
 
         colComboBox = createStyledComboBox();
         colComboBox.setBounds(280, 20, 80, 25);
@@ -130,15 +158,15 @@ public class HomePage extends JFrame {
                 settings.setCols((Integer) colComboBox.getSelectedItem());
             }
         });
-        sizePanel.add(colComboBox);
+        rowColPanel.add(colComboBox);
 
         JLabel hintLabel = new JLabel("行列数必须为3的倍数", JLabel.CENTER);
         hintLabel.setFont(new Font("微软雅黑", Font.PLAIN, 12));
         hintLabel.setForeground(new Color(100, 100, 100));
         hintLabel.setBounds(0, 65, 400, 25);
-        sizePanel.add(hintLabel);
+        rowColPanel.add(hintLabel);
 
-        this.getContentPane().add(sizePanel);
+        this.getContentPane().add(rowColPanel);
         updateRowColOptions();
     }
 
@@ -166,6 +194,25 @@ public class HomePage extends JFrame {
 
         rowComboBox.setSelectedItem(settings.getRows());
         colComboBox.setSelectedItem(settings.getCols());
+    }
+
+    private void selectMode(GameSettings.Mode mode) {
+        settings.setMode(mode);
+        
+        if (mode == GameSettings.Mode.CLASSIC) {
+            classicButton.setBackground(new Color(25, 118, 210));
+            entertainmentButton.setBackground(new Color(156, 39, 176));
+            rowColPanel.setVisible(true);
+            rowColLabel.setVisible(true);
+        } else {
+            classicButton.setBackground(new Color(33, 150, 243));
+            entertainmentButton.setBackground(new Color(123, 31, 162));
+            rowColPanel.setVisible(false);
+            rowColLabel.setVisible(false);
+        }
+        
+        updateRowColOptions();
+        this.repaint();
     }
 
     private void selectDifficulty(GameSettings.Difficulty difficulty) {
@@ -303,7 +350,12 @@ public class HomePage extends JFrame {
     private void startGame() {
         bgMusic.stop();
         this.dispose();
-        new GameWindow().setVisible(true);
+        
+        if (settings.isClassicMode()) {
+            new GameWindow().setVisible(true);
+        } else {
+            new EntertainmentGameWindow().setVisible(true);
+        }
     }
 
     public static void main(String[] args) {
