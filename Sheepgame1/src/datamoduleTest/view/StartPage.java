@@ -4,8 +4,9 @@ import datamoduleTest.module.Brand;
 
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.KeyAdapter;
+import java.awt.event.AWTEventListener;
 import java.awt.event.KeyEvent;
+import java.awt.event.MouseEvent;
 
 /**
  * 首页 - 显示"按任意键进入游戏"
@@ -14,10 +15,12 @@ public class StartPage extends JFrame {
     private Integer width = 500;
     private Integer height = 900;
     private Brand background;
+    private AWTEventListener globalListener;
 
     public StartPage() {
         initUI();
         initComponents();
+        initGlobalListeners();
     }
 
     private void initUI() {
@@ -32,9 +35,27 @@ public class StartPage extends JFrame {
         background.setGrey(false);
         background.setBounds(0, 0, width, height);
         this.getContentPane().add(background);
+    }
 
-        this.setFocusable(true);
-        this.requestFocusInWindow();
+    private void initGlobalListeners() {
+        globalListener = event -> {
+            if (event instanceof KeyEvent) {
+                KeyEvent keyEvent = (KeyEvent) event;
+                if (keyEvent.getID() == KeyEvent.KEY_PRESSED) {
+                    goToHomePage();
+                }
+            } else if (event instanceof MouseEvent) {
+                MouseEvent mouseEvent = (MouseEvent) event;
+                if (mouseEvent.getID() == MouseEvent.MOUSE_CLICKED) {
+                    Component source = mouseEvent.getComponent();
+                    if (source != null && SwingUtilities.isDescendingFrom(source, this)) {
+                        goToHomePage();
+                    }
+                }
+            }
+        };
+        Toolkit.getDefaultToolkit().addAWTEventListener(globalListener, 
+                AWTEvent.KEY_EVENT_MASK | AWTEvent.MOUSE_EVENT_MASK);
     }
 
     private void initComponents() {
@@ -76,23 +97,12 @@ public class StartPage extends JFrame {
         hintLabel.setForeground(new Color(68, 136, 85));
         hintLabel.setBounds(0, 450, width, 50);
         this.getContentPane().add(hintLabel);
-
-        this.addKeyListener(new KeyAdapter() {
-            @Override
-            public void keyPressed(KeyEvent e) {
-                goToHomePage();
-            }
-        });
-
-        this.addMouseListener(new java.awt.event.MouseAdapter() {
-            @Override
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                goToHomePage();
-            }
-        });
     }
 
     private void goToHomePage() {
+        if (globalListener != null) {
+            Toolkit.getDefaultToolkit().removeAWTEventListener(globalListener);
+        }
         this.dispose();
         new HomePage().setVisible(true);
     }
